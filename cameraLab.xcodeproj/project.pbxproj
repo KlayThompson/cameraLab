@@ -1,0 +1,562 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		263144D63061128C00EDFDF7 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144D23061128C00EDFDF7 /* CameraPreviewView.swift */; };
+		263144D73061128C00EDFDF7 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144D43061128C00EDFDF7 /* CameraManager.swift */; };
+		263144E23061129A00EDFDF7 /* WatermarkConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144DD3061129A00EDFDF7 /* WatermarkConfiguration.swift */; };
+		263144E33061129A00EDFDF7 /* PhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144D93061129A00EDFDF7 /* PhotoPicker.swift */; };
+		263144E43061129A00EDFDF7 /* SegmentedPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144DB3061129A00EDFDF7 /* SegmentedPicker.swift */; };
+		263144E53061129A00EDFDF7 /* PhotoLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144D83061129A00EDFDF7 /* PhotoLibraryManager.swift */; };
+		263144E63061129A00EDFDF7 /* WatermarkRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144DF3061129A00EDFDF7 /* WatermarkRenderer.swift */; };
+		263144E73061129A00EDFDF7 /* WatermarkMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144DE3061129A00EDFDF7 /* WatermarkMetadata.swift */; };
+		263144E83061129A00EDFDF7 /* WatermarkStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144E03061129A00EDFDF7 /* WatermarkStyle.swift */; };
+		263144EB306112B600EDFDF7 /* PhotoEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144E9306112B600EDFDF7 /* PhotoEditView.swift */; };
+		263144EC306112B600EDFDF7 /* PhotoPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144EA306112B600EDFDF7 /* PhotoPreviewView.swift */; };
+		263144EF306112C000EDFDF7 /* PhotoEditViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263144ED306112C000EDFDF7 /* PhotoEditViewModel.swift */; };
+		265D1AD6304185180064CB11 /* cameraLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AD3304185180064CB11 /* cameraLabApp.swift */; };
+		265D1AD7304185180064CB11 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AD4304185180064CB11 /* ContentView.swift */; };
+		265D1AD8304185180064CB11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 265D1AD2304185180064CB11 /* Assets.xcassets */; };
+		265D1AE3304558700064CB11 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AE2304558700064CB11 /* HomeView.swift */; };
+		265D1AE6304558860064CB11 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AE5304558860064CB11 /* LaunchView.swift */; };
+		265D1AE8304558970064CB11 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AE7304558970064CB11 /* AppState.swift */; };
+		265D1AEB3045598A0064CB11 /* UserManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AEA3045598A0064CB11 /* UserManager.swift */; };
+		265D1AEE304665E10064CB11 /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AED304665E10064CB11 /* Color.swift */; };
+		265D1AF030466DF80064CB11 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AEF30466DF80064CB11 /* GlassCard.swift */; };
+		265D1AF3304671E40064CB11 /* LaunchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265D1AF2304671E40064CB11 /* LaunchViewModel.swift */; };
+		26A6554B304D091D004CC236 /* AppUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A6554A304D091D004CC236 /* AppUI.swift */; };
+		770B5A0FBAAA5DBC719819CC /* PhotoPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC4EB1D48593751B9DE09801 /* PhotoPreviewView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		263144D23061128C00EDFDF7 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		263144D43061128C00EDFDF7 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
+		263144D83061129A00EDFDF7 /* PhotoLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryManager.swift; sourceTree = "<group>"; };
+		263144D93061129A00EDFDF7 /* PhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPicker.swift; sourceTree = "<group>"; };
+		263144DB3061129A00EDFDF7 /* SegmentedPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentedPicker.swift; sourceTree = "<group>"; };
+		263144DD3061129A00EDFDF7 /* WatermarkConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatermarkConfiguration.swift; sourceTree = "<group>"; };
+		263144DE3061129A00EDFDF7 /* WatermarkMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatermarkMetadata.swift; sourceTree = "<group>"; };
+		263144DF3061129A00EDFDF7 /* WatermarkRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatermarkRenderer.swift; sourceTree = "<group>"; };
+		263144E03061129A00EDFDF7 /* WatermarkStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatermarkStyle.swift; sourceTree = "<group>"; };
+		263144E9306112B600EDFDF7 /* PhotoEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditView.swift; sourceTree = "<group>"; };
+		263144EA306112B600EDFDF7 /* PhotoPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPreviewView.swift; sourceTree = "<group>"; };
+		263144ED306112C000EDFDF7 /* PhotoEditViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditViewModel.swift; sourceTree = "<group>"; };
+		265D1AC430417B460064CB11 /* cameraLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = cameraLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		265D1AD2304185180064CB11 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		265D1AD3304185180064CB11 /* cameraLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = cameraLabApp.swift; sourceTree = "<group>"; };
+		265D1AD4304185180064CB11 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		265D1AE2304558700064CB11 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		265D1AE5304558860064CB11 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
+		265D1AE7304558970064CB11 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		265D1AEA3045598A0064CB11 /* UserManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserManager.swift; sourceTree = "<group>"; };
+		265D1AED304665E10064CB11 /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
+		265D1AEF30466DF80064CB11 /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		265D1AF2304671E40064CB11 /* LaunchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchViewModel.swift; sourceTree = "<group>"; };
+		26A6554A304D091D004CC236 /* AppUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUI.swift; sourceTree = "<group>"; };
+		CC4EB1D48593751B9DE09801 /* PhotoPreviewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PhotoPreviewView.swift; path = cameraLab/Core/Home/Views/PhotoPreviewView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		265D1AC130417B460064CB11 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		263144D33061128C00EDFDF7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				263144D23061128C00EDFDF7 /* CameraPreviewView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		263144D53061128C00EDFDF7 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				263144D33061128C00EDFDF7 /* Views */,
+				263144D43061128C00EDFDF7 /* CameraManager.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		263144DA3061129A00EDFDF7 /* PhotoLibrary */ = {
+			isa = PBXGroup;
+			children = (
+				263144D83061129A00EDFDF7 /* PhotoLibraryManager.swift */,
+				263144D93061129A00EDFDF7 /* PhotoPicker.swift */,
+			);
+			path = PhotoLibrary;
+			sourceTree = "<group>";
+		};
+		263144DC3061129A00EDFDF7 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				263144DB3061129A00EDFDF7 /* SegmentedPicker.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		263144E13061129A00EDFDF7 /* Watermark */ = {
+			isa = PBXGroup;
+			children = (
+				263144DD3061129A00EDFDF7 /* WatermarkConfiguration.swift */,
+				263144DE3061129A00EDFDF7 /* WatermarkMetadata.swift */,
+				263144DF3061129A00EDFDF7 /* WatermarkRenderer.swift */,
+				263144E03061129A00EDFDF7 /* WatermarkStyle.swift */,
+			);
+			path = Watermark;
+			sourceTree = "<group>";
+		};
+		263144EE306112C000EDFDF7 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				263144ED306112C000EDFDF7 /* PhotoEditViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		265D1ABB30417B460064CB11 = {
+			isa = PBXGroup;
+			children = (
+				265D1AD5304185180064CB11 /* cameraLab */,
+				265D1AC530417B460064CB11 /* Products */,
+				CC4EB1D48593751B9DE09801 /* PhotoPreviewView.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		265D1AC530417B460064CB11 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				265D1AC430417B460064CB11 /* cameraLab.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		265D1AD5304185180064CB11 /* cameraLab */ = {
+			isa = PBXGroup;
+			children = (
+				265D1AD3304185180064CB11 /* cameraLabApp.swift */,
+				265D1AE7304558970064CB11 /* AppState.swift */,
+				265D1AD4304185180064CB11 /* ContentView.swift */,
+				26A65549304D090F004CC236 /* Constants */,
+				265D1AEC304665BC0064CB11 /* Extension */,
+				265D1ADB304185C80064CB11 /* Core */,
+				265D1AE93045597A0064CB11 /* Managers */,
+				265D1AD2304185180064CB11 /* Assets.xcassets */,
+			);
+			path = cameraLab;
+			sourceTree = "<group>";
+		};
+		265D1ADB304185C80064CB11 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				263144DA3061129A00EDFDF7 /* PhotoLibrary */,
+				263144DC3061129A00EDFDF7 /* UI */,
+				263144E13061129A00EDFDF7 /* Watermark */,
+				263144D53061128C00EDFDF7 /* Camera */,
+				265D1ADF3045581D0064CB11 /* Launch */,
+				265D1ADE304557EC0064CB11 /* Home */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		265D1ADE304557EC0064CB11 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				263144EE306112C000EDFDF7 /* ViewModels */,
+				265D1AE13045585F0064CB11 /* Views */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		265D1ADF3045581D0064CB11 /* Launch */ = {
+			isa = PBXGroup;
+			children = (
+				265D1AF1304671D90064CB11 /* ViewModels */,
+				265D1AE4304558780064CB11 /* Views */,
+			);
+			path = Launch;
+			sourceTree = "<group>";
+		};
+		265D1AE13045585F0064CB11 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				263144E9306112B600EDFDF7 /* PhotoEditView.swift */,
+				263144EA306112B600EDFDF7 /* PhotoPreviewView.swift */,
+				265D1AE2304558700064CB11 /* HomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		265D1AE4304558780064CB11 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				265D1AE5304558860064CB11 /* LaunchView.swift */,
+				265D1AEF30466DF80064CB11 /* GlassCard.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		265D1AE93045597A0064CB11 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				265D1AEA3045598A0064CB11 /* UserManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		265D1AEC304665BC0064CB11 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				265D1AED304665E10064CB11 /* Color.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		265D1AF1304671D90064CB11 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				265D1AF2304671E40064CB11 /* LaunchViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		26A65549304D090F004CC236 /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				26A6554A304D091D004CC236 /* AppUI.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		265D1AC330417B460064CB11 /* cameraLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 265D1ACF30417B480064CB11 /* Build configuration list for PBXNativeTarget "cameraLab" */;
+			buildPhases = (
+				265D1AC030417B460064CB11 /* Sources */,
+				265D1AC130417B460064CB11 /* Frameworks */,
+				265D1AC230417B460064CB11 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = cameraLab;
+			productName = cameraLab;
+			productReference = 265D1AC430417B460064CB11 /* cameraLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		265D1ABC30417B460064CB11 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					265D1AC330417B460064CB11 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = 265D1ABF30417B460064CB11 /* Build configuration list for PBXProject "cameraLab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 265D1ABB30417B460064CB11;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 265D1AC530417B460064CB11 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				265D1AC330417B460064CB11 /* cameraLab */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		265D1AC230417B460064CB11 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				265D1AD8304185180064CB11 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		265D1AC030417B460064CB11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				265D1AEB3045598A0064CB11 /* UserManager.swift in Sources */,
+				265D1AE3304558700064CB11 /* HomeView.swift in Sources */,
+				265D1AEE304665E10064CB11 /* Color.swift in Sources */,
+				265D1AE8304558970064CB11 /* AppState.swift in Sources */,
+				265D1AE6304558860064CB11 /* LaunchView.swift in Sources */,
+				26A6554B304D091D004CC236 /* AppUI.swift in Sources */,
+				265D1AD6304185180064CB11 /* cameraLabApp.swift in Sources */,
+				265D1AF030466DF80064CB11 /* GlassCard.swift in Sources */,
+				265D1AD7304185180064CB11 /* ContentView.swift in Sources */,
+				263144EF306112C000EDFDF7 /* PhotoEditViewModel.swift in Sources */,
+				263144D63061128C00EDFDF7 /* CameraPreviewView.swift in Sources */,
+				263144D73061128C00EDFDF7 /* CameraManager.swift in Sources */,
+				265D1AF3304671E40064CB11 /* LaunchViewModel.swift in Sources */,
+				263144EB306112B600EDFDF7 /* PhotoEditView.swift in Sources */,
+				263144EC306112B600EDFDF7 /* PhotoPreviewView.swift in Sources */,
+				263144E23061129A00EDFDF7 /* WatermarkConfiguration.swift in Sources */,
+				263144E33061129A00EDFDF7 /* PhotoPicker.swift in Sources */,
+				263144E43061129A00EDFDF7 /* SegmentedPicker.swift in Sources */,
+				263144E53061129A00EDFDF7 /* PhotoLibraryManager.swift in Sources */,
+				263144E63061129A00EDFDF7 /* WatermarkRenderer.swift in Sources */,
+				263144E73061129A00EDFDF7 /* WatermarkMetadata.swift in Sources */,
+				263144E83061129A00EDFDF7 /* WatermarkStyle.swift in Sources */,
+				770B5A0FBAAA5DBC719819CC /* PhotoPreviewView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		265D1ACD30417B480064CB11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3BB36MF7NL;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		265D1ACE30417B480064CB11 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3BB36MF7NL;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		265D1AD030417B480064CB11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3BB36MF7NL;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = cameraLab/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Liquid Camera";
+				INFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机用于拍摄液态玻璃水印照片";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "需要获取位置信息给水印添加位置显示";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册读取保存图片和选取照片添加水印";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexlab.cameraLab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		265D1AD130417B480064CB11 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3BB36MF7NL;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = cameraLab/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Liquid Camera";
+				INFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机用于拍摄液态玻璃水印照片";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "需要获取位置信息给水印添加位置显示";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册读取保存图片和选取照片添加水印";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexlab.cameraLab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		265D1ABF30417B460064CB11 /* Build configuration list for PBXProject "cameraLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				265D1ACD30417B480064CB11 /* Debug */,
+				265D1ACE30417B480064CB11 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		265D1ACF30417B480064CB11 /* Build configuration list for PBXNativeTarget "cameraLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				265D1AD030417B480064CB11 /* Debug */,
+				265D1AD130417B480064CB11 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 265D1ABC30417B460064CB11 /* Project object */;
+}
