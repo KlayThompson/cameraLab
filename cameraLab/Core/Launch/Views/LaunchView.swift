@@ -103,7 +103,56 @@ struct LaunchView: View {
                     .foregroundStyle(.white.opacity(0.5))
                     .padding(.top, 16)
                     .padding(.bottom, 36)
+                PhotoCardView()
             }
+        }
+    }
+}
+
+struct PhotoCardView: View {
+    var body: some View {
+        ZStack {
+            // 1. 底层照片（Liquid Glass 需要丰富多彩的背景来展现折射和高光）
+            Image("bg") // 替换为你的图片 Asset 名称
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+            
+            // 2. 上层的液态玻璃 Card View
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Image(systemName: "sparkles")
+                        .font(.title2)
+                        .symbolEffect(.bounce, value: true)
+                    
+                    Text("液态玻璃卡片")
+                        .font(.headline)
+                        .fontWeight(.semibold)
+                }
+                .foregroundColor(.primary)
+                
+                Text("这是运行在 iOS 26+ 的原生 Liquid Glass 效果，它能够实时折射底层照片的光影与色彩。")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                
+                HStack {
+                    Spacer()
+                    Button("了解更多") {
+                        // 按钮动作
+                    }
+                    .buttonStyle(.glass) // 使用苹果原生的玻璃按钮风格
+                }
+            }
+            .padding(20)
+            // 核心：应用 iOS 26 原生 Liquid Glass 效果
+            .glassEffect(.clear.interactive(true), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            // 关键点：为 clear 玻璃下方垫一层通透的微黑遮罩，保护文字可读性
+            .background(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(.white.opacity(0.15)) // 25% 的不透明黑色，可根据照片明暗自行微调
+            )
+            .padding(.horizontal, 24) // 让卡片两侧留有空隙，凸显悬浮感
         }
     }
 }

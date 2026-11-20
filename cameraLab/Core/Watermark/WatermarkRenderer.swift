@@ -148,169 +148,90 @@ final class ClassicBorderRenderer: WatermarkRendering {
     }
 }
 
-// MARK: - 液态玻璃渲染器
+// MARK: - 液态玻璃渲染器 (iOS 26+ 原生实现)
 final class LiquidGlassRenderer: WatermarkRendering {
+    @MainActor
     func render(image: UIImage, metadata: WatermarkMetadata, config: WatermarkConfiguration) -> UIImage? {
         let source = image.normalized()
-        let size = source.size
-        let scale = source.scale
-//        let s = WatermarkRendererHelpers.scaleFactor(for: size)
-        let s = 1.0 // 固定倍率
+        let s = WatermarkRendererHelpers.scaleFactor(for: source.size)
         
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = scale
-        format.opaque = false
-        
-        return UIGraphicsImageRenderer(size: size, format: format).image { ctx in
-            let context = ctx.cgContext
-            
-            // 原图
-            source.draw(in: CGRect(origin: .zero, size: size))
-            
-            let cardRect = CGRect(
-                x: config.glassCardHorizontalMargin * s,
-                y: size.height - config.glassCardHeight * s - config.glassCardBottomMargin * s,
-                width: size.width - config.glassCardHorizontalMargin * s * 2,
-                height: config.glassCardHeight
-            )
-            
-            drawLiquidCard(in: cardRect, source: source, context: context,
-                           metadata: metadata, config: config, scale: scale, pixelScale: s)
-        }
-    }
-    
-    private func drawLiquidCard(in cardRect: CGRect, source: UIImage, context: CGContext,
-                                metadata: WatermarkMetadata, config: WatermarkConfiguration,
-                                scale: CGFloat, pixelScale: CGFloat) {
-        let cornerRadius = min(config.glassCardCornerRadius * pixelScale, cardRect.height / 2)
-        let path = UIBezierPath(roundedRect: cardRect, cornerRadius: cornerRadius).cgPath
-        
-        context.saveGState()
-        context.addPath(path)
-        context.clip()
-        
-        // 柔和投影
-        context.setShadow(
-            offset: CGSize(width: 0, height: config.glassShadowOffset.height * pixelScale),
-            blur: config.glassShadowRadius * pixelScale,
-            color: UIColor.black.withAlphaComponent(config.glassShadowOpacity).cgColor
+        // 使用 SwiftUI 组合视图
+        let composition = WatermarkCompositionView(
+            source: source,
+            metadata: metadata,
+            config: config,
+            scale: s
         )
         
-        // 1. 背景采样模糊层
-        if let cgImage = source.cgImage,
-           let blurredCGImage = blurredBackground(from: cgImage, cardRect: cardRect, scale: scale,
-                                                  blurRadius: config.glassBlurRadius * pixelScale,
-                                                  brightness: config.glassBrightness,
-                                                  saturation: config.glassSaturation) {
-            let blurred = UIImage(cgImage: blurredCGImage, scale: scale, orientation: .up)
-            blurred.draw(in: cardRect)
-        } else {
-            UIColor.white.withAlphaComponent(0.12).setFill()
-            context.fill(cardRect)
-        }
-        
-        // 2. 色彩提亮层：通过 filter 已在 blurredBackground 中处理
-        // 3. 半透明白色覆盖层
-        UIColor.white.withAlphaComponent(config.glassWhiteOverlayAlpha).setFill()
-        context.fill(cardRect)
-        
-        context.restoreGState()
-        
-        // 4. 玻璃厚度高光（只保留顶部和左侧亮边，避免中间发暗）
-        context.saveGState()
-        // 顶部高光
-        let topLine = UIBezierPath()
-        topLine.move(to: CGPoint(x: cardRect.minX + cornerRadius, y: cardRect.minY + 1.5 * pixelScale))
-        topLine.addLine(to: CGPoint(x: cardRect.maxX - cornerRadius, y: cardRect.minY + 1.5 * pixelScale))
-        context.addPath(topLine.cgPath)
-        context.setStrokeColor(UIColor.white.withAlphaComponent(0.20).cgColor)
-        context.setLineWidth(1.5 * pixelScale)
-        context.setLineCap(.round)
-        context.strokePath()
-        
-        // 左侧高光
-        let leftLine = UIBezierPath()
-        leftLine.move(to: CGPoint(x: cardRect.minX + 1.5 * pixelScale, y: cardRect.minY + cornerRadius))
-        leftLine.addLine(to: CGPoint(x: cardRect.minX + 1.5 * pixelScale, y: cardRect.maxY - cornerRadius))
-        context.addPath(leftLine.cgPath)
-        context.setStrokeColor(UIColor.white.withAlphaComponent(0.10).cgColor)
-        context.setLineWidth(1.0 * pixelScale)
-        context.strokePath()
-        context.restoreGState()
-        
-        // 5. 内容层
-        drawLiquidContent(in: cardRect, metadata: metadata, config: config, scale: pixelScale)
+        // 使用 iOS 原生 ImageRenderer 进行渲染，完美捕获 .glassEffect
+        let renderer = ImageRenderer(content: composition)
+        renderer.scale = source.scale
+        return renderer.uiImage
     }
+}
+
+// MARK: - 液态玻璃水印视图 (完全匹配 PhotoCardView 样式)
+private struct WatermarkCompositionView: View {
+    let source: UIImage
+    let metadata: WatermarkMetadata
+    let config: WatermarkConfiguration
+    let scale: CGFloat
     
-    private func blurredBackground(from cgImage: CGImage, cardRect: CGRect, scale: CGFloat,
-                                   blurRadius: CGFloat, brightness: CGFloat, saturation: CGFloat) -> CGImage? {
-        let ciImage = CIImage(cgImage: cgImage)
-        let cropRect = cardRect.applying(CGAffineTransform(scaleX: scale, y: scale))
-        let cropped = ciImage.cropped(to: cropRect)
-        
-        guard let blurFilter = CIFilter(name: "CIGaussianBlur") else { return nil }
-        blurFilter.setValue(cropped, forKey: kCIInputImageKey)
-        blurFilter.setValue(blurRadius, forKey: kCIInputRadiusKey)
-        guard let blurred = blurFilter.outputImage else { return nil }
-        
-        guard let colorFilter = CIFilter(name: "CIColorControls") else { return nil }
-        colorFilter.setValue(blurred, forKey: kCIInputImageKey)
-        colorFilter.setValue(brightness, forKey: kCIInputBrightnessKey)
-        colorFilter.setValue(saturation, forKey: kCIInputSaturationKey)
-        guard let output = colorFilter.outputImage else { return nil }
-        
-        return WatermarkRendererHelpers.ciContext.createCGImage(output, from: output.extent)
-    }
-    
-    private func drawLiquidContent(in rect: CGRect, metadata: WatermarkMetadata, config: WatermarkConfiguration, scale: CGFloat) {
-        let horizontalPadding: CGFloat = 26 * scale
-        let contentRect = rect.insetBy(dx: horizontalPadding, dy: 0)
-        let textColor = config.primaryTextColor
-        let secondaryColor = config.secondaryTextColor
-        
-        let titleFont = config.titleFont.withSize(config.titleFont.pointSize * scale)
-        let bodyFont = config.bodyFont.withSize(config.bodyFont.pointSize * scale)
-        let captionFont = config.captionFont.withSize(config.captionFont.pointSize * scale)
-        let logoSize = CGSize(width: 38 * scale, height: 38 * scale)
-        
-        let titleAttrs = WatermarkRendererHelpers.vibrancyAttributes(font: titleFont, color: textColor, alignment: .left)
-        let subAttrs = WatermarkRendererHelpers.vibrancyAttributes(font: captionFont, color: secondaryColor, alignment: .left)
-        let rightAttrs = WatermarkRendererHelpers.vibrancyAttributes(font: bodyFont, color: secondaryColor, alignment: .right)
-        
-        // 左列：设备名 + 时间
-        let leftColumnWidth = contentRect.width * 0.52
-        let deviceH = metadata.deviceName.height(withConstrainedWidth: leftColumnWidth, font: titleFont)
-        let timeH = metadata.timeString.height(withConstrainedWidth: leftColumnWidth, font: captionFont)
-        let leftStackH = deviceH + timeH + 4 * scale
-        let centerY = rect.midY + 2 * scale
-        var leftY = centerY - leftStackH / 2
-        
-        if config.showTime {
-            metadata.deviceName.draw(in: CGRect(x: contentRect.minX, y: leftY, width: leftColumnWidth, height: deviceH), withAttributes: titleAttrs)
-            leftY += deviceH + 4 * scale
-            metadata.timeString.draw(in: CGRect(x: contentRect.minX, y: leftY, width: leftColumnWidth, height: timeH), withAttributes: subAttrs)
-        }
-        
-        // 右列：Apple Logo + 镜头信息
-        let rightColumnWidth = contentRect.width * 0.45
-        let rightColumnX = contentRect.maxX - rightColumnWidth
-        let lensH = metadata.lensDisplayString.height(withConstrainedWidth: rightColumnWidth, font: bodyFont)
-        
-        if config.showAppleLogo,
-           let logo = WatermarkRendererHelpers.appleLogoImage(size: logoSize.width, color: textColor) {
-            let logoRect = CGRect(
-                x: rightColumnX + rightColumnWidth - logoSize.width,
-                y: centerY - logoSize.height / 2 - lensH / 2 - 4 * scale,
-                width: logoSize.width,
-                height: logoSize.height
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            // 1. 底层原始照片
+            Image(uiImage: source)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+            
+            // 2. 上层液态玻璃卡片
+            HStack(spacing: 20 * scale) {
+                // 左侧：设备与时间
+                VStack(alignment: .leading, spacing: 8 * scale) {
+                    Text(metadata.deviceName)
+                        .font(.system(size: 34 * scale, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                    
+                    if config.showTime {
+                        Text(metadata.timeString)
+                            .font(.system(size: 18 * scale, weight: .medium))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                
+                Spacer()
+                
+                // 右侧：Logo 与 镜头参数
+                VStack(alignment: .trailing, spacing: 10 * scale) {
+                    if config.showAppleLogo {
+                        Image(systemName: "apple.logo")
+                            .font(.system(size: 38 * scale))
+                            .foregroundStyle(.primary)
+                    }
+                    
+                    if config.showLensInfo {
+                        Text(metadata.lensDisplayString)
+                            .font(.system(size: 18 * scale, weight: .medium))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .padding(.horizontal, 36 * scale)
+            // 核心：高度加高，确保文字清晰且比例协调
+            .frame(maxWidth: .infinity)
+            .frame(height: 180 * scale) 
+            // 核心：应用 iOS 26 原生 Liquid Glass 效果，不再手动写高斯模糊
+            .glassEffect(.clear.interactive(true), in: RoundedRectangle(cornerRadius: 32 * scale, style: .continuous))
+            // 关键点：匹配 PhotoCardView 的微白遮罩
+            .background(
+                RoundedRectangle(cornerRadius: 32 * scale, style: .continuous)
+                    .fill(.white.opacity(0.55))
             )
-            logo.draw(in: logoRect)
+            .padding(.horizontal, config.glassCardHorizontalMargin * scale)
+            .padding(.bottom, config.glassCardBottomMargin * scale)
         }
-        
-        if config.showLensInfo {
-            let lensY = centerY + logoSize.height / 2 + 4 * scale
-            metadata.lensDisplayString.draw(in: CGRect(x: rightColumnX, y: lensY, width: rightColumnWidth, height: lensH), withAttributes: rightAttrs)
-        }
+        // 确保容器尺寸与原图完全一致
+        .frame(width: source.size.width, height: source.size.height)
     }
 }
 
