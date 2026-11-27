@@ -103,7 +103,7 @@ struct LaunchView: View {
                     .foregroundStyle(.white.opacity(0.5))
                     .padding(.top, 16)
                     .padding(.bottom, 36)
-                PhotoCardView()
+//                PhotoCardView()
             }
         }
     }

@@ -35,10 +35,14 @@ enum CameraError: Error, LocalizedError {
 
 struct Lens: Identifiable, Hashable, Sendable {
     let id: String
+    /// 展示用文案，如 "0.5x"、"1x"、"2x"、"5x"
     let label: String
+    /// 相对广角主摄（1x）的倍数，用于展示与水印
+    let multiplier: CGFloat
+    /// 需要应用到设备上的 videoZoomFactor（设备自身坐标系）
+    let deviceZoomFactor: CGFloat
     let deviceType: String
     let deviceUniqueID: String
-    let zoomFactor: CGFloat
 }
 
 struct CapturedPhoto: Sendable {
@@ -80,7 +84,7 @@ final class CameraManager: NSObject, ObservableObject {
         Task { @MainActor [weak self] in
             self?.availableBackLenses = lenses
             if self?.selectedLens == nil {
-                self?.selectedLens = lenses.first { $0.zoomFactor >= 0.9 && $0.zoomFactor <= 1.1 } ?? lenses.first
+                self?.selectedLens = lenses.first { abs($0.multiplier - 1) < 0.01 } ?? lenses.first
             }
             self?.startLocationUpdates()
             
@@ -107,7 +111,7 @@ final class CameraManager: NSObject, ObservableObject {
     func switchCamera() {
         isFrontCamera.toggle()
         if !isFrontCamera && selectedLens == nil {
-            selectedLens = availableBackLenses.first { $0.zoomFactor >= 0.9 && $0.zoomFactor <= 1.1 } ?? availableBackLenses.first
+            selectedLens = availableBackLenses.first { abs($0.multiplier - 1) < 0.01 } ?? availableBackLenses.first
         }
         applyConfiguration()
     }
@@ -198,13 +202,13 @@ final class CameraManager: NSObject, ObservableObject {
             return
         }
         
-        // 设置镜头倍率（针对同一设备的数码裁切或不同设备的光学切换）
+        // 设置镜头倍率（虚拟设备会自动在超广角/广角/长焦之间切换）
         if let device = videoDeviceInput?.device, let lens = lens, !front {
             do {
                 try device.lockForConfiguration()
                 let minZoom = device.minAvailableVideoZoomFactor
                 let maxZoom = device.maxAvailableVideoZoomFactor
-                let target = max(minZoom, min(lens.zoomFactor, maxZoom))
+                let target = max(minZoom, min(lens.deviceZoomFactor, maxZoom))
                 device.videoZoomFactor = target
                 device.unlockForConfiguration()
             } catch {
@@ -247,55 +251,59 @@ final class CameraManager: NSObject, ObservableObject {
     // MARK: - Lens discovery
     
     nonisolated private func discoverBackLenses() -> [Lens] {
-        let deviceTypes: [AVCaptureDevice.DeviceType] = [
-            .builtInUltraWideCamera,
-            .builtInWideAngleCamera,
-            .builtInTelephotoCamera
+        // 优先使用系统虚拟多摄设备：它内部会自动在各颗镜头间切换，并与原生相机行为一致
+        let preferredTypes: [AVCaptureDevice.DeviceType] = [
+            .builtInTripleCamera,
+            .builtInDualWideCamera,
+            .builtInDualCamera,
+            .builtInWideAngleCamera
         ]
-        let discovery = AVCaptureDevice.DiscoverySession(deviceTypes: deviceTypes, mediaType: .video, position: .back)
-        let devices = discovery.devices.filter { $0.position == .back }
-        
-        guard let wideDevice = devices.first(where: { $0.deviceType == .builtInWideAngleCamera }) else {
+        let discovery = AVCaptureDevice.DiscoverySession(deviceTypes: preferredTypes, mediaType: .video, position: .back)
+        guard let device = preferredTypes.lazy.compactMap({ type in
+            discovery.devices.first { $0.deviceType == type }
+        }).first else {
             return []
         }
-        let wideFOV = wideDevice.activeFormat.videoFieldOfView
-        guard wideFOV > 0 else { return [] }
         
-        var lenses: [Lens] = []
-        for device in devices {
-            let fov = device.activeFormat.videoFieldOfView
-            let rawZoom = CGFloat(wideFOV / fov)
-            let standardZoom = nearestStandardZoom(rawZoom)
-            lenses.append(Lens(
-                id: "\(device.uniqueID)_\(standardZoom)",
-                label: zoomLabel(standardZoom),
-                deviceType: device.deviceType.rawValue,
-                deviceUniqueID: device.uniqueID,
-                zoomFactor: standardZoom
-            ))
+        // 含超广角的虚拟设备以超广角为基准（zoom = 1.0 即 0.5x），其余以广角为基准
+        let ultraWideBased = device.deviceType == .builtInTripleCamera || device.deviceType == .builtInDualWideCamera
+        let switchOvers = device.virtualDeviceSwitchOverVideoZoomFactors.map { CGFloat(truncating: $0) }
+        let wideZoom = ultraWideBased ? (switchOvers.first ?? 2) : 1
+        
+        // 光学档位（设备 zoom 坐标系）：广角本身 + 各个镜头切换点
+        var opticalZooms: [CGFloat] = [wideZoom]
+        opticalZooms.append(contentsOf: switchOvers.filter { $0 > wideZoom + 0.01 })
+        
+        var zoomOptions: [CGFloat] = []
+        if ultraWideBased {
+            zoomOptions.append(device.minAvailableVideoZoomFactor)
         }
         
-        // 如果设备没有 2x 光学镜头但主摄支持 2x 数码裁切，补充一个 2x 选项
-        if !lenses.contains(where: { abs($0.zoomFactor - 2.0) < 0.3 }) {
-            let maxZoom = wideDevice.activeFormat.videoMaxZoomFactor
-            if maxZoom >= 2.0 {
-                lenses.append(Lens(
-                    id: "\(wideDevice.uniqueID)_2.0",
-                    label: "2x",
-                    deviceType: wideDevice.deviceType.rawValue,
-                    deviceUniqueID: wideDevice.uniqueID,
-                    zoomFactor: 2.0
-                ))
+        let maxZoom = device.maxAvailableVideoZoomFactor
+        for (index, zoom) in opticalZooms.enumerated() {
+            zoomOptions.append(zoom)
+            // 相邻两个光学档位跨度 ≥ 2 倍时，补一档主摄裁切（如 iPhone 16 Pro 的 2x）
+            if index + 1 < opticalZooms.count,
+               opticalZooms[index + 1] / zoom >= 2,
+               zoom * 2 <= maxZoom {
+                zoomOptions.append(zoom * 2)
             }
         }
         
-        lenses.sort { $0.zoomFactor < $1.zoomFactor }
+        var lenses: [Lens] = []
+        for zoom in zoomOptions.sorted() {
+            guard !lenses.contains(where: { abs($0.deviceZoomFactor - zoom) < 0.01 }) else { continue }
+            let multiplier = zoom / wideZoom
+            lenses.append(Lens(
+                id: "\(device.uniqueID)_\(zoom)",
+                label: zoomLabel(multiplier),
+                multiplier: multiplier,
+                deviceZoomFactor: zoom,
+                deviceType: device.deviceType.rawValue,
+                deviceUniqueID: device.uniqueID
+            ))
+        }
         return lenses
-    }
-    
-    nonisolated private func nearestStandardZoom(_ zoom: CGFloat) -> CGFloat {
-        let standards: [CGFloat] = [0.5, 1, 2, 2.5, 3, 4, 5, 6, 10]
-        return standards.min { abs($0 - zoom) < abs($1 - zoom) } ?? zoom
     }
     
     nonisolated private func zoomLabel(_ zoom: CGFloat) -> String {

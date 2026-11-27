@@ -112,7 +112,7 @@ final class LaunchViewModel: NSObject, ObservableObject {
     
     func loadHomePage() {
         guard isAllPermissionGranted else { return }
-        userManager.grantSuccess()
+        userManager.refreshAuthorization()
     }
     
     private func openAppSystemSettings() {

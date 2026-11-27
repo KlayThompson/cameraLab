@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 @main
 struct cameraLabApp: App {
@@ -13,10 +14,16 @@ struct cameraLabApp: App {
     
     var body: some Scene {
         WindowGroup {
-            if userManager.isGrantPermission {
-                HomeView()
-            } else {
-                LaunchView()
+            Group {
+                if userManager.isGrantPermission {
+                    HomeView()
+                } else {
+                    LaunchView()
+                }
+            }
+            // 从系统设置返回时重新校验权限，用户可能已关闭授权
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                userManager.refreshAuthorization()
             }
         }
     }

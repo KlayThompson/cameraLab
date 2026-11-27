@@ -25,20 +25,7 @@ struct PhotoEditView: View {
                 styleSwitcher
                     .padding(.top, 12)
                 
-                Spacer()
-                
-                if let preview = vm.previewImage {
-                    Image(uiImage: preview)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .padding(.horizontal, 12)
-                } else {
-                    ProgressView()
-                        .scaleEffect(1.2)
-                        .tint(.white)
-                }
-                
-                Spacer()
+                previewArea
                 
                 bottomBar
                     .padding(.bottom, 24)
@@ -78,6 +65,21 @@ struct PhotoEditView: View {
         }
     }
     
+    // MARK: - 预览区域（支持双指缩放、双击放大）
+    private var previewArea: some View {
+        Group {
+            if let preview = vm.previewImage {
+                ZoomableImageView(image: preview)
+            } else {
+                ProgressView()
+                    .scaleEffect(1.2)
+                    .tint(.white)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, 12)
+    }
+    
     // MARK: - 样式切换
     private var styleSwitcher: some View {
         SegmentedPicker(
@@ -100,18 +102,19 @@ struct PhotoEditView: View {
             
             Spacer()
             
-            Button("保存") {
+            Button(action: {
                 Task { await vm.save() }
+            }) {
+                Image(systemName: "square.and.arrow.down")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 48, height: 48)
+                    .background(
+                        Circle()
+                            .fill(.white.opacity(0.2))
+                            .glassEffect(.regular, in: .circle)
+                    )
             }
-            .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, 24)
-            .padding(.vertical, 10)
-            .background(
-                Capsule()
-                    .fill(Color.white.opacity(0.2))
-                    .glassEffect(.regular, in: .capsule)
-            )
             .disabled(vm.isRendering || vm.isSaving)
         }
         .padding(.horizontal, 24)

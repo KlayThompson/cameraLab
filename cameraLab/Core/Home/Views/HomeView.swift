@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import AVFoundation
 import Photos
 import Combine
 
@@ -80,7 +79,7 @@ struct HomeView: View {
         }
         .onChange(of: pickedImage) { _, newImage in
             if let image = newImage {
-                let metadata = buildPickerMetadata(from: pickedAsset)
+                let metadata = buildPickerMetadata(from: pickedAsset, originalData: pickedOriginalData)
                 previewPackage = PreviewPackage(
                     image: image,
                     asset: pickedAsset,
@@ -289,7 +288,7 @@ struct HomeView: View {
     // MARK: - 元数据构造
     private func buildCameraMetadata(from photo: CapturedPhoto) -> WatermarkMetadata {
         let lens = cameraManager.selectedLens
-        let lensName = lensDisplayName(for: lens?.deviceType)
+        let lensName = lensDisplayName(for: lens)
         let zoomText = lens?.label ?? "1x"
         let lensInfo = LensInfoFormatter.lensInfo(fromImageData: photo.originalData)
             ?? WatermarkMetadata.defaultLensInfo
@@ -304,27 +303,29 @@ struct HomeView: View {
         )
     }
     
-    private func lensDisplayName(for deviceType: String?) -> String {
-        switch deviceType {
-        case AVCaptureDevice.DeviceType.builtInUltraWideCamera.rawValue:
+    private func lensDisplayName(for lens: Lens?) -> String {
+        guard let lens else { return "主摄" }
+        switch lens.multiplier {
+        case ..<0.9:
             return "超广角"
-        case AVCaptureDevice.DeviceType.builtInWideAngleCamera.rawValue:
+        case ..<1.5:
             return "广角"
-        case AVCaptureDevice.DeviceType.builtInTelephotoCamera.rawValue:
-            return "长焦"
         default:
-            return "主摄"
+            return "长焦"
         }
     }
     
-    private func buildPickerMetadata(from asset: PHAsset?) -> WatermarkMetadata {
-        WatermarkMetadata(
+    private func buildPickerMetadata(from asset: PHAsset?, originalData: Data?) -> WatermarkMetadata {
+        let lensInfo = originalData.flatMap { LensInfoFormatter.lensInfo(fromImageData: $0) }
+            ?? WatermarkMetadata.defaultLensInfo
+        return WatermarkMetadata(
             date: asset?.creationDate ?? Date(),
             coordinate: asset?.location?.coordinate,
             locationText: nil,
             lensName: "相册",
             zoomText: "",
-            deviceName: DeviceModel.name
+            deviceName: DeviceModel.name,
+            lensInfo: lensInfo
         )
     }
 }

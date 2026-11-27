@@ -23,7 +23,7 @@ struct WatermarkMetadata: Sendable, Equatable {
     var lensInfo: String
     
     /// 缺少镜头信息时的兜底展示值。
-    static let defaultLensInfo = "24mm f/1.78 1/120s ISO100"
+    static let defaultLensInfo = "-"
     /// 缺少定位信息（经纬度与地址都没有）时的兜底展示值。
     static let defaultLocationText = "上海市 徐汇区"
     

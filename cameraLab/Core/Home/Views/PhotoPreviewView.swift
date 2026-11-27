@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Photos
+import UIKit
 
 struct PhotoPreviewView: View {
     let image: UIImage
@@ -18,7 +19,6 @@ struct PhotoPreviewView: View {
     let onComplete: () -> Void
     
     @StateObject private var photoLibraryManager = PhotoLibraryManager()
-    @State private var addWatermark = false
     @State private var showDeleteAlert = false
     @State private var showFirstDeleteWarning = false
     @State private var isDeleting = false
@@ -28,29 +28,20 @@ struct PhotoPreviewView: View {
     @AppStorage("hasShownDeletePhotoWarning") private var hasShownDeletePhotoWarning = false
     
     var body: some View {
-        GeometryReader { geometry in
-            ZStack {
-                Color.black.ignoresSafeArea()
+        ZStack {
+            Color.black.ignoresSafeArea()
+            
+            ZoomableImageView(image: image)
+                .ignoresSafeArea()
+            
+            VStack(spacing: 0) {
+                navigationBar
                 
-                Image(uiImage: image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                Spacer()
                 
-                VStack(spacing: 0) {
-                    HStack {
-                        closeButton
-                        Spacer()
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.top, geometry.safeAreaInsets.top + 8)
-                    
-                    Spacer()
-                    
-                    bottomBar
-                        .padding(.horizontal, 24)
-                        .padding(.bottom, geometry.safeAreaInsets.bottom + 16)
-                }
+                bottomBar
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 16)
             }
         }
         .alert("删除照片", isPresented: $showDeleteAlert) {
@@ -77,12 +68,27 @@ struct PhotoPreviewView: View {
         }
     }
     
-    // MARK: - 关闭按钮
-    private var closeButton: some View {
+    // MARK: - 顶部导航栏
+    private var navigationBar: some View {
+        ZStack {
+            Text("预览")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(.white)
+            
+            HStack {
+                backButton
+                Spacer()
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+    }
+    
+    private var backButton: some View {
         Button(action: {
             onComplete()
         }) {
-            Image(systemName: "xmark")
+            Image(systemName: "chevron.left")
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 36, height: 36)
@@ -97,34 +103,26 @@ struct PhotoPreviewView: View {
     // MARK: - 底部按钮栏
     private var bottomBar: some View {
         HStack(spacing: 16) {
-            watermarkToggle
+            editButton
             Spacer()
             deleteButton
         }
     }
     
-    // MARK: - 添加水印开关
-    private var watermarkToggle: some View {
+    // MARK: - 编辑图片
+    private var editButton: some View {
         Button(action: {
-            addWatermark.toggle()
-            if addWatermark {
-                onEdit(image, metadata, originalData)
-            }
+            onEdit(image, metadata, originalData)
         }) {
-            HStack(spacing: 6) {
-                Image(systemName: addWatermark ? "checkmark.square.fill" : "square")
-                    .font(.system(size: 16, weight: .semibold))
-                Text("添加水印")
-                    .font(.system(size: 15, weight: .semibold))
-            }
-            .foregroundStyle(.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(
-                Capsule()
-                    .fill(.white.opacity(0.15))
-                    .glassEffect(.regular, in: .capsule)
-            )
+            Image(systemName: "square.and.pencil")
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 48, height: 48)
+                .background(
+                    Circle()
+                        .fill(.white.opacity(0.15))
+                        .glassEffect(.regular, in: .circle)
+                )
         }
         .disabled(isDeleting)
     }
@@ -138,20 +136,15 @@ struct PhotoPreviewView: View {
                 showFirstDeleteWarning = true
             }
         }) {
-            HStack(spacing: 6) {
-                Image(systemName: "trash")
-                    .font(.system(size: 16, weight: .semibold))
-                Text("删除")
-                    .font(.system(size: 15, weight: .semibold))
-            }
-            .foregroundStyle(.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(
-                Capsule()
-                    .fill(.white.opacity(0.15))
-                    .glassEffect(.regular, in: .capsule)
-            )
+            Image(systemName: "trash")
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 48, height: 48)
+                .background(
+                    Circle()
+                        .fill(.white.opacity(0.15))
+                        .glassEffect(.regular, in: .circle)
+                )
         }
         .disabled(isDeleting)
     }
@@ -170,6 +163,94 @@ struct PhotoPreviewView: View {
             dismiss()
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+}
+
+// MARK: - 可缩放图片（类系统相册：双指缩放、双击放大、拖拽回弹）
+struct ZoomableImageView: UIViewRepresentable {
+    let image: UIImage
+    
+    func makeUIView(context: Context) -> UIScrollView {
+        let scrollView = UIScrollView()
+        scrollView.delegate = context.coordinator
+        scrollView.minimumZoomScale = 1
+        scrollView.maximumZoomScale = 4
+        scrollView.bouncesZoom = true
+        scrollView.bounces = true
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.showsVerticalScrollIndicator = false
+        scrollView.contentInsetAdjustmentBehavior = .never
+        scrollView.decelerationRate = .fast
+        scrollView.backgroundColor = .clear
+        
+        let imageView = context.coordinator.imageView
+        imageView.image = image
+        imageView.contentMode = .scaleAspectFit
+        imageView.clipsToBounds = true
+        imageView.frame = scrollView.bounds
+        imageView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        scrollView.addSubview(imageView)
+        
+        let doubleTap = UITapGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handleDoubleTap(_:))
+        )
+        doubleTap.numberOfTapsRequired = 2
+        scrollView.addGestureRecognizer(doubleTap)
+        
+        return scrollView
+    }
+    
+    func updateUIView(_ scrollView: UIScrollView, context: Context) {
+        let imageView = context.coordinator.imageView
+        if imageView.image !== image {
+            imageView.image = image
+            scrollView.setZoomScale(scrollView.minimumZoomScale, animated: false)
+        }
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+    
+    final class Coordinator: NSObject, UIScrollViewDelegate {
+        let imageView = UIImageView()
+        
+        func viewForZooming(in scrollView: UIScrollView) -> UIView? {
+            imageView
+        }
+        
+        // 缩放时保持图片居中
+        func scrollViewDidZoom(_ scrollView: UIScrollView) {
+            let horizontalInset = max(0, (scrollView.bounds.width - scrollView.contentSize.width) / 2)
+            let verticalInset = max(0, (scrollView.bounds.height - scrollView.contentSize.height) / 2)
+            scrollView.contentInset = UIEdgeInsets(
+                top: verticalInset,
+                left: horizontalInset,
+                bottom: verticalInset,
+                right: horizontalInset
+            )
+        }
+        
+        @objc func handleDoubleTap(_ gesture: UITapGestureRecognizer) {
+            guard let scrollView = gesture.view as? UIScrollView else { return }
+            
+            if scrollView.zoomScale > scrollView.minimumZoomScale {
+                scrollView.setZoomScale(scrollView.minimumZoomScale, animated: true)
+            } else {
+                let location = gesture.location(in: imageView)
+                let scale = min(scrollView.maximumZoomScale, scrollView.minimumZoomScale * 2.5)
+                let width = scrollView.bounds.width / scale
+                let height = scrollView.bounds.height / scale
+                let zoomRect = CGRect(
+                    x: location.x - width / 2,
+                    y: location.y - height / 2,
+                    width: width,
+                    height: height
+                )
+                scrollView.zoom(to: zoomRect, animated: true)
+            }
         }
     }
 }
