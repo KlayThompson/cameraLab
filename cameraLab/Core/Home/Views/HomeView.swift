@@ -18,6 +18,7 @@ struct HomeView: View {
     @State private var showPhotoPicker = false
     @State private var pickedImage: UIImage?
     @State private var pickedAsset: PHAsset?
+    @State private var pickedOriginalData: Data?
     @State private var previewPackage: PreviewPackage?
     @State private var editPackage: EditPackage?
     @State private var showErrorAlert = false
@@ -33,7 +34,11 @@ struct HomeView: View {
             cameraManager.stopSession()
         }
         .sheet(isPresented: $showPhotoPicker) {
-            PhotoPicker(selectedImage: $pickedImage, selectedAsset: $pickedAsset)
+            PhotoPicker(
+                selectedImage: $pickedImage,
+                selectedAsset: $pickedAsset,
+                selectedOriginalData: $pickedOriginalData
+            )
         }
         .fullScreenCover(item: $previewPackage) { package in
             PhotoPreviewView(
@@ -41,9 +46,10 @@ struct HomeView: View {
                 asset: package.asset,
                 defaultStyle: watermarkStyle,
                 metadata: package.metadata,
-                onEdit: { image, metadata in
+                originalData: package.originalData,
+                onEdit: { image, metadata, originalData in
                     previewPackage = nil
-                    editPackage = EditPackage(image: image, metadata: metadata)
+                    editPackage = EditPackage(image: image, metadata: metadata, originalData: originalData)
                 },
                 onComplete: {
                     previewPackage = nil
@@ -56,6 +62,7 @@ struct HomeView: View {
                 image: package.image,
                 metadata: package.metadata,
                 style: watermarkStyle,
+                originalData: package.originalData,
                 onComplete: {
                     editPackage = nil
                     photoLibraryManager.fetchLatestThumbnail()
@@ -74,9 +81,15 @@ struct HomeView: View {
         .onChange(of: pickedImage) { _, newImage in
             if let image = newImage {
                 let metadata = buildPickerMetadata(from: pickedAsset)
-                previewPackage = PreviewPackage(image: image, asset: pickedAsset, metadata: metadata)
+                previewPackage = PreviewPackage(
+                    image: image,
+                    asset: pickedAsset,
+                    metadata: metadata,
+                    originalData: pickedOriginalData
+                )
                 pickedImage = nil
                 pickedAsset = nil
+                pickedOriginalData = nil
             }
         }
     }
@@ -260,7 +273,7 @@ struct HomeView: View {
     }
     
     private func saveCapturedPhoto(_ photo: CapturedPhoto) async {
-        let metadata = buildCameraMetadata()
+        let metadata = buildCameraMetadata(from: photo)
         let renderer = WatermarkRendererFactory.renderer(for: watermarkStyle)
         let config = WatermarkConfiguration.default
         let final = renderer.render(image: photo.image, metadata: metadata, config: config) ?? photo.image
@@ -274,17 +287,20 @@ struct HomeView: View {
     }
     
     // MARK: - 元数据构造
-    private func buildCameraMetadata() -> WatermarkMetadata {
+    private func buildCameraMetadata(from photo: CapturedPhoto) -> WatermarkMetadata {
         let lens = cameraManager.selectedLens
         let lensName = lensDisplayName(for: lens?.deviceType)
         let zoomText = lens?.label ?? "1x"
+        let lensInfo = LensInfoFormatter.lensInfo(fromImageData: photo.originalData)
+            ?? WatermarkMetadata.defaultLensInfo
         return WatermarkMetadata(
             date: Date(),
             coordinate: cameraManager.currentLocation?.coordinate,
             locationText: nil,
             lensName: lensName,
             zoomText: zoomText,
-            deviceName: UIDevice.current.model
+            deviceName: DeviceModel.name,
+            lensInfo: lensInfo
         )
     }
     
@@ -308,7 +324,7 @@ struct HomeView: View {
             locationText: nil,
             lensName: "相册",
             zoomText: "",
-            deviceName: UIDevice.current.model
+            deviceName: DeviceModel.name
         )
     }
 }
@@ -319,6 +335,7 @@ struct PreviewPackage: Identifiable {
     let image: UIImage
     let asset: PHAsset?
     let metadata: WatermarkMetadata
+    let originalData: Data?
 }
 
 // MARK: - 编辑页数据包
@@ -326,4 +343,5 @@ struct EditPackage: Identifiable {
     let id = UUID()
     let image: UIImage
     let metadata: WatermarkMetadata
+    let originalData: Data?
 }

@@ -13,7 +13,8 @@ struct PhotoPreviewView: View {
     let asset: PHAsset?
     let defaultStyle: WatermarkStyle
     let metadata: WatermarkMetadata
-    let onEdit: (UIImage, WatermarkMetadata) -> Void
+    let originalData: Data?
+    let onEdit: (UIImage, WatermarkMetadata, Data?) -> Void
     let onComplete: () -> Void
     
     @StateObject private var photoLibraryManager = PhotoLibraryManager()
@@ -107,7 +108,7 @@ struct PhotoPreviewView: View {
         Button(action: {
             addWatermark.toggle()
             if addWatermark {
-                onEdit(image, metadata)
+                onEdit(image, metadata, originalData)
             }
         }) {
             HStack(spacing: 6) {

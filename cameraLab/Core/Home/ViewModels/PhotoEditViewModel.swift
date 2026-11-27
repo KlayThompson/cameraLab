@@ -20,13 +20,15 @@ final class PhotoEditViewModel: ObservableObject {
     @Published var errorMessage: String?
     
     let sourceImage: UIImage
+    let originalData: Data?
     private var geocodeTask: Task<Void, Never>?
     private var renderTask: Task<Void, Never>?
     
-    init(image: UIImage, metadata: WatermarkMetadata, style: WatermarkStyle) {
+    init(image: UIImage, metadata: WatermarkMetadata, style: WatermarkStyle, originalData: Data? = nil) {
         self.sourceImage = image
         self.metadata = metadata
         self.style = style
+        self.originalData = originalData
     }
     
     func resolveLocationIfNeeded() {
@@ -81,7 +83,7 @@ final class PhotoEditViewModel: ObservableObject {
         let final = renderer.render(image: sourceImage, metadata: metadata, config: config) ?? sourceImage
         
         do {
-            try await PhotoSaver.save(image: final, coordinate: metadata.coordinate)
+            try await PhotoSaver.save(image: final, originalData: originalData, coordinate: metadata.coordinate)
             showSuccess = true
         } catch {
             errorMessage = error.localizedDescription

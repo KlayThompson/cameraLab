@@ -185,34 +185,51 @@ private struct WatermarkCompositionView: View {
                 .aspectRatio(contentMode: .fill)
             
             // 2. 上层液态玻璃卡片
-            HStack(spacing: 20 * scale) {
-                // 左侧：设备与时间
+            HStack(alignment: .center, spacing: 20 * scale) {
+                // 左侧：左上型号、左下拍摄时间
                 VStack(alignment: .leading, spacing: 8 * scale) {
                     Text(metadata.deviceName)
-                        .font(.system(size: 34 * scale, weight: .bold, design: .rounded))
+                        .font(.system(size: 42 * scale, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                     
                     if config.showTime {
                         Text(metadata.timeString)
-                            .font(.system(size: 18 * scale, weight: .medium))
+                            .font(.system(size: 24 * scale, weight: .medium))
                             .foregroundStyle(.secondary)
                     }
                 }
                 
-                Spacer()
+                Spacer(minLength: 0)
                 
-                // 右侧：Logo 与 镜头参数
-                VStack(alignment: .trailing, spacing: 10 * scale) {
+                // 右侧：Apple Logo ｜ 分割线 ｜ 右上镜头信息、右下位置
+                HStack(alignment: .center, spacing: 18 * scale) {
                     if config.showAppleLogo {
                         Image(systemName: "apple.logo")
-                            .font(.system(size: 38 * scale))
+                            .font(.system(size: 42 * scale))
                             .foregroundStyle(.primary)
                     }
                     
-                    if config.showLensInfo {
-                        Text(metadata.lensDisplayString)
-                            .font(.system(size: 18 * scale, weight: .medium))
-                            .foregroundStyle(.secondary)
+                    // Apple Logo 右侧的分割线
+                    Rectangle()
+                        .fill(.primary.opacity(0.2))
+                        .frame(width: 1.5 * scale, height: 64 * scale)
+                    
+                    VStack(alignment: .leading, spacing: 8 * scale) {
+                        if config.showLensInfo {
+                            Text(metadata.lensInfo)
+                                .font(.system(size: 24 * scale, weight: .medium))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        
+                        if config.showLocation {
+                            Text(metadata.locationDisplayString)
+                                .font(.system(size: 24 * scale, weight: .medium))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
                     }
                 }
             }
@@ -221,11 +238,11 @@ private struct WatermarkCompositionView: View {
             .frame(maxWidth: .infinity)
             .frame(height: 180 * scale) 
             // 核心：应用 iOS 26 原生 Liquid Glass 效果，不再手动写高斯模糊
-            .glassEffect(.clear.interactive(true), in: RoundedRectangle(cornerRadius: 32 * scale, style: .continuous))
+            .glassEffect(.clear.interactive(true), in: RoundedRectangle(cornerRadius: (180 * scale)/2, style: .continuous))
             // 关键点：匹配 PhotoCardView 的微白遮罩
             .background(
-                RoundedRectangle(cornerRadius: 32 * scale, style: .continuous)
-                    .fill(.white.opacity(0.55))
+                RoundedRectangle(cornerRadius: (180 * scale)/2, style: .continuous)
+                    .fill(.clear)
             )
             .padding(.horizontal, config.glassCardHorizontalMargin * scale)
             .padding(.bottom, config.glassCardBottomMargin * scale)

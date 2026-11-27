@@ -12,8 +12,8 @@ struct PhotoEditView: View {
     let onComplete: () -> Void
     @Environment(\.dismiss) private var dismiss
     
-    init(image: UIImage, metadata: WatermarkMetadata, style: WatermarkStyle, onComplete: @escaping () -> Void) {
-        _vm = StateObject(wrappedValue: PhotoEditViewModel(image: image, metadata: metadata, style: style))
+    init(image: UIImage, metadata: WatermarkMetadata, style: WatermarkStyle, originalData: Data? = nil, onComplete: @escaping () -> Void) {
+        _vm = StateObject(wrappedValue: PhotoEditViewModel(image: image, metadata: metadata, style: style, originalData: originalData))
         self.onComplete = onComplete
     }
     

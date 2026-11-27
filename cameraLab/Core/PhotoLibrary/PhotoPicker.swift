@@ -8,10 +8,12 @@
 import SwiftUI
 import PhotosUI
 import Photos
+import UniformTypeIdentifiers
 
 struct PhotoPicker: UIViewControllerRepresentable {
     @Binding var selectedImage: UIImage?
     @Binding var selectedAsset: PHAsset?
+    @Binding var selectedOriginalData: Data?
     @Environment(\.dismiss) private var dismiss
     
     func makeUIViewController(context: Context) -> PHPickerViewController {
@@ -50,11 +52,37 @@ struct PhotoPicker: UIViewControllerRepresentable {
                 }
             }
             
-            if result.itemProvider.canLoadObject(ofClass: UIImage.self) {
-                result.itemProvider.loadObject(ofClass: UIImage.self) { [weak self] object, _ in
-                    Task { @MainActor [weak self] in
-                        self?.parent.selectedImage = object as? UIImage
+            loadImage(from: result.itemProvider)
+        }
+        
+        /// 优先加载原始文件数据（保留 EXIF 等信息），并据此生成图片，保证两者一致。
+        private func loadImage(from provider: NSItemProvider) {
+            let typeIdentifier = provider.registeredTypeIdentifiers
+                .first { UTType($0)?.conforms(to: .image) == true }
+            
+            guard let typeIdentifier else {
+                loadImageObject(from: provider)
+                return
+            }
+            
+            provider.loadDataRepresentation(forTypeIdentifier: typeIdentifier) { [weak self] data, _ in
+                Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    if let data, let image = UIImage(data: data) {
+                        self.parent.selectedOriginalData = data
+                        self.parent.selectedImage = image
+                    } else {
+                        self.loadImageObject(from: provider)
                     }
+                }
+            }
+        }
+        
+        private func loadImageObject(from provider: NSItemProvider) {
+            guard provider.canLoadObject(ofClass: UIImage.self) else { return }
+            provider.loadObject(ofClass: UIImage.self) { [weak self] object, _ in
+                Task { @MainActor [weak self] in
+                    self?.parent.selectedImage = object as? UIImage
                 }
             }
         }
