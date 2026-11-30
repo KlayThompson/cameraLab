@@ -1,16 +1,6 @@
-# cgms_demo
-
-A new Flutter project.
+# Liquid Glass Camera App
+This app allows users to take photos or select images from the album, then add liquid glass watermarks.
 
 ## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+This project is built with SwiftUI and Combine. No third-party libraries are required.
+Simply download the project and run `Command + R`.
