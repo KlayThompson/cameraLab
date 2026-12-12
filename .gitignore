@@ -1,0 +1,47 @@
+# Xcode
+# 核心：用户本地配置，全部忽略
+xcuserdata/
+
+# 构建产物、索引
+DerivedData/
+build/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# 打包、导出产物
+*.ipa
+*.xcarchive
+*.dSYM.zip
+*.dSYM
+
+# 模拟器缓存
+*.simulator
+
+# SwiftUI 预览缓存
+.preview/
+
+# 第三方依赖
+# Swift Package Manager
+.packages/
+Package.resolved
+# CocoaPods（如果混用）
+Pods/
+Podfile.lock
+# Carthage
+Carthage/
+
+# 测试覆盖率
+*.xcresult
+
+# 日志
+*.log
+
+# 本地环境配置
+.env.local
+*.local.xcconfig
+
+# 其他 macOS 本地文件
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
